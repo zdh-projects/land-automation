@@ -1,0 +1,10 @@
+{
+  "name": "land-automation",
+  "version": "0.1.0",
+  "description": "Austin tear-down land acquisition pipeline — discovery, scoring, enrichment, and outreach. Drop into Claude Code and start finding deals.",
+  "author": { "name": "Zane Harris" },
+  "homepage": "https://github.com/zdh-projects/land-automation",
+  "repository": "https://github.com/zdh-projects/land-automation",
+  "keywords": ["real-estate", "land-acquisition", "lead-gen", "austin", "tcad"],
+  "engines": { "claude-code": ">=1.0" }
+}

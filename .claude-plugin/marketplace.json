@@ -1,0 +1,11 @@
+{
+  "name": "kojico-land",
+  "owner": { "name": "Kojico" },
+  "plugins": [
+    {
+      "name": "land-automation",
+      "source": "./",
+      "description": "Austin tear-down acquisition pipeline (TCAD → score → skip-trace → outreach) with a local Streamlit UI."
+    }
+  ]
+}

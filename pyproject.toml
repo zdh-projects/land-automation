@@ -1,0 +1,40 @@
+[project]
+name = "land-automation"
+version = "0.1.0"
+description = "Austin tear-down land acquisition pipeline (discovery → score → enrich → outreach)"
+requires-python = ">=3.11"
+dependencies = [
+  "httpx>=0.27",
+  "selectolax>=0.3.21",
+  "playwright>=1.47",
+  "pandas>=2.2",
+  "duckdb>=1.0",
+  "shapely>=2.0",
+  "pyproj>=3.6",
+  "tenacity>=9.0",
+  "rich>=13.7",
+  "typer>=0.12",
+  "pydantic>=2.7",
+  "python-dotenv>=1.0",
+  "rapidfuzz>=3.9",
+  "lxml>=5.2",
+  "phonenumbers>=8.13",
+  "PyYAML>=6.0",
+  "mcp>=1.0",
+  "streamlit>=1.36",
+  "altair>=5.3",
+]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.36", "altair>=5.3", "pydeck>=0.9"]
+
+[project.scripts]
+land = "land_automation.cli:app"
+land-mcp = "land_automation.mcp_server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/land_automation"]

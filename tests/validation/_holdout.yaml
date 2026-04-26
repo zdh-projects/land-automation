@@ -1,0 +1,27 @@
+# PRIVATE VALIDATION HOLDOUT — DO NOT IMPORT FROM src/.
+# This file is read only by tests/qa_validation.py to verify the system can
+# identify at least one true tear-down candidate.
+# Build modules must remain blind to this list.
+holdout:
+  - { addr: "2601 Sweeney Ln",         zip: "78723" }
+  - { addr: "517 Bouldin Ave",         zip: "78704" }
+  - { addr: "1903 Westridge Dr",       zip: "78704" }
+  - { addr: "2901 Lyons Rd",           zip: "78702" }
+  - { addr: "1192 B Comal St",         zip: "78702" }
+  - { addr: "1143 Poquito St",         zip: "78702" }
+  - { addr: "1145 Poquito St",         zip: "78702" }
+  - { addr: "916 Live Oak St",         zip: "78704" }
+  - { addr: "4425 Diane Dr",           zip: "78745" }
+  - { addr: "2817 E 22nd St",          zip: "78722" }
+  - { addr: "1602 Valleyridge Dr",     zip: "78704" }
+  - { addr: "1604 Valleyridge Dr",     zip: "78704" }
+  - { addr: "4704 Gonzales St",        zip: "78702" }
+  - { addr: "1107 Travis Heights Blvd",zip: "78704" }
+  - { addr: "1109 Travis Heights Blvd",zip: "78704" }
+  - { addr: "1005 E 13th St",          zip: "78702" }
+  - { addr: "2608 Rogers Ave",         zip: "78722" }
+  - { addr: "2610 Rogers Ave",         zip: "78722" }
+  - { addr: "4429 Banister Ln",        zip: "78745" }
+  - { addr: "4411 Banister Ln",        zip: "78745" }
+  - { addr: "2421 S 5th St",           zip: "78704" }
+  - { addr: "2009 Travis Heights Blvd",zip: "78704" }

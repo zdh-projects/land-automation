@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "land": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/.venv/bin/land-mcp",
+      "args": [],
+      "env": {}
+    }
+  }
+}

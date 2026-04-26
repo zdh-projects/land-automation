@@ -1,0 +1,24 @@
+# Known prior buys — used as backtest comps for scorer recall.
+# Each parcel should pass primary filters and rank in top decile.
+seeds:
+  - { addr: "1916 S 3rd St",           zip: "78704", area: "Bouldin" }
+  - { addr: "1002 Johanna St",         zip: "78704", area: "Bouldin (legacy)" }
+  - { addr: "2404 Arpdale St",         zip: "78704", area: "Barton Hills" }
+  - { addr: "4312 Jinx Ave",           zip: "78745", area: "78745" }
+  - { addr: "2141 Barton Hills Dr",    zip: "78704", area: "Barton Hills (legacy)" }
+  - { addr: "4409 Banister Ln",        zip: "78745", area: "78745" }
+  - { addr: "2202 E 13th St",          zip: "78702", area: "East Side" }
+  - { addr: "4413 Banister Ln",        zip: "78745", area: "78745 (4A/4B/4C)" }
+  - { addr: "1619 Elmhurst Dr",        zip: "78741", area: "78741" }
+  - { addr: "1100 E 2nd St",           zip: "78702", area: "East Side (205 Medina)" }
+  - { addr: "709 W Monroe St",         zip: "78704", area: "Bouldin" }
+  - { addr: "2001 Melridge Pl",        zip: "78704", area: "Zilker" }
+  - { addr: "1503 Oak Heights Dr",     zip: "78741", area: "Riverside" }
+  - { addr: "910 Plateau Cir",         zip: "78745", area: "78745" }
+  - { addr: "4404 Jinx Ave",           zip: "78745", area: "78745" }
+  - { addr: "5921 Coventry Ln",        zip: "78723", area: "Windsor Park" }
+  - { addr: "5917 Coventry Ln",        zip: "78723", area: "Windsor Park" }
+  - { addr: "5913 Coventry Ln",        zip: "78723", area: "Windsor Park" }
+  - { addr: "5706 Lindenshire Ln",     zip: "75230", area: "Melshire-Dallas (out-of-scope; ignore)" }
+  - { addr: "917 Tillery St",          zip: "78702", area: "East Side" }
+  - { addr: "919 Tillery St",          zip: "78702", area: "East Side" }

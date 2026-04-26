@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -f \"$CLAUDE_PLUGIN_ROOT/.venv/bin/land\" || echo '[land-automation] not yet installed — run /land-setup to set up.'"
+          }
+        ]
+      }
+    ]
+  }
+}
