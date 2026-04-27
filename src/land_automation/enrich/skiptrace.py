@@ -30,7 +30,9 @@ def _norm_phone(s: str) -> str | None:
     return None
 
 
-def _playwright_get(url: str) -> str:
+def _playwright_get(url: str, timeout_ms: int = 8000) -> str:
+    """Fetch a page via Playwright. Hard-bounded so a hung Cloudflare challenge
+    can't stall the caller for minutes. Returns empty string on any failure."""
     try:
         from playwright.sync_api import sync_playwright  # type: ignore
     except Exception:
@@ -39,12 +41,25 @@ def _playwright_get(url: str) -> str:
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
-            ctx = browser.new_context(user_agent=random.choice(UAS))
-            page = ctx.new_page()
-            page.goto(url, wait_until="domcontentloaded", timeout=30_000)
-            time.sleep(1.5 + random.random() * 1.5)
-            html = page.content()
-            browser.close()
+            try:
+                ctx = browser.new_context(user_agent=random.choice(UAS))
+                ctx.set_default_navigation_timeout(timeout_ms)
+                ctx.set_default_timeout(timeout_ms)
+                page = ctx.new_page()
+                try:
+                    page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+                except Exception:
+                    pass  # use whatever we got
+                time.sleep(0.5)
+                try:
+                    html = page.content()
+                except Exception:
+                    html = ""
+            finally:
+                try:
+                    browser.close()
+                except Exception:
+                    pass
     except Exception:
         return ""
     return html
@@ -106,4 +121,30 @@ def trace(name: str, city: str = "Austin", state: str = "TX") -> dict:
         "confidence": min(1.0, sum(c for _, c in phones) / 6.0),
     }
     cache.set("skiptrace", ck, out)
+    return out
+
+
+def batch_trace(leads: list[dict], paid: bool = False, on_progress=None) -> list[dict]:
+    """Trace each lead. Returns list of {lead, phones, confidence, sources}.
+    paid=True is reserved for BatchSkip wiring (not yet implemented — raises if called)."""
+    if paid:
+        raise NotImplementedError("BatchSkip integration not yet wired. Use paid=False.")
+    out = []
+    for i, L in enumerate(leads):
+        name = L.get("owner_name") or ""
+        if not name:
+            continue
+        try:
+            r = trace(name)
+        except Exception as e:
+            r = {"phones": [], "sources": [], "confidence": 0.0, "error": str(e)}
+        out.append({
+            "address": L.get("situs_addr"),
+            "owner": name,
+            "phones": [p["e164"] for p in r.get("phones", [])],
+            "confidence": r.get("confidence", 0.0),
+            "sources": r.get("sources", []),
+        })
+        if on_progress:
+            on_progress(i + 1, len(leads))
     return out

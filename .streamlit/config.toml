@@ -1,0 +1,14 @@
+# Theme tokens. Source of truth: docs/BRAND.md (Linear emulation)
+[theme]
+base = "light"
+primaryColor = "#5E6AD2"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F5F8"
+textColor = "#1A1B1E"
+font = "sans serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

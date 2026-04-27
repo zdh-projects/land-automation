@@ -1,50 +1,59 @@
-# Austin tear-down acquisition config
 geofence:
-  # Urban core: 3-mile radius from approximate Austin city center (Capitol)
   center_lat: 30.2747
   center_lon: -97.7404
-  radius_miles: 6.0   # urban core; 78745, 78723, 78722, 78741 sit just outside the 3-mile ring
-
-# Hard filters (primary criteria — ALL must pass)
+  radius_miles: 7.0
 primary:
-  zoning_allowed: ["SF-2", "SF-3", "SF-6"]
+  zoning_allowed:
+  - SF-2
+  - SF-3
+  - SF-6
   historic_overlay_allowed: false
-  year_built_max: 1989
-  lot_size_sqft_min: 5750
-  lot_size_sqft_max_acres: 1.1   # cap at ~1.1 acre
-  improvement_to_land_ratio_max: 0.50
-  years_owned_min: 10
-  land_value_max_usd: 1500000
-  land_use_codes: ["A1", "R"]    # TCAD A1 / Prodigy 'R' both = Single Family Residential
-  flood_zone_exclude: ["A", "AE", "AH", "AO", "VE"]   # outside 100-yr
-  condition_allowed: ["FAIR", "POOR", "F", "P", "AVERAGE", "BELOW AVERAGE"]
-
-# Secondary weighted signals — additive, capped at 100
+  year_built_max: 1970
+  lot_size_sqft_min: 5000
+  lot_size_sqft_max_acres: 1.1
+  improvement_to_land_ratio_max: 0.3
+  years_owned_min: 15
+  land_value_max_usd: 1000000
+  land_use_codes:
+  - A1
+  - R
+  flood_zone_exclude:
+  - A
+  - AE
+  - AH
+  - AO
+  - VE
+  condition_allowed:
+  - FAIR
+  - POOR
+  - F
+  - P
+  - AVERAGE
+  - BELOW AVERAGE
 secondary_weights:
-  absentee_owner: 8
-  out_of_state_owner: 6
-  no_homestead_exemption: 5
-  owner_age_65: 4
-  owner_age_70: 3              # extra on top of 65
-  equity_70_plus: 6
-  free_and_clear: 5
-  probate_inherited: 12
-  multiple_heirs: 6
+  absentee_owner: 6
+  out_of_state_owner: 8
+  no_homestead_exemption: 6
+  owner_age_65: 5
+  owner_age_70: 3
+  equity_70_plus: 12
+  free_and_clear: 10
+  probate_inherited: 20
+  multiple_heirs: 8
   divorce_filing: 6
-  bankruptcy: 5
-  tax_delinquent_or_lien: 8
-  code_violation_any: 4
-  code_violation_3plus: 4      # extra on top
-  vacant_property: 6
-  no_permits_10y: 4
+  bankruptcy: 6
+  tax_delinquent_or_lien: 15
+  code_violation_any: 5
+  code_violation_3plus: 10
+  vacant_property: 12
+  no_permits_10y: 5
   corner_lot: 3
   alley_access: 3
   duplex_triplex_eligible_home: 5
   rezoning_potential: 4
-  very_low_historic_purchase_price: 5
-  long_tenure_20plus: 3
+  very_low_historic_purchase_price: 6
+  long_tenure_20plus: 5
   llc_or_trust_owner: 3
-
 scoring:
   ideal_lot_acres: 1.0
   cap: 100

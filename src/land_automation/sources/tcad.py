@@ -21,10 +21,16 @@ from ..utils import http, cache
 from ..config import AUSTIN, DATA_DIR
 
 TCAD_FEATURE_SERVICES = [
-    # City of Austin published Travis parcels layer (community-mirrored)
-    "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/TCAD_Parcels/FeatureServer/0",
-    # TCAD direct (varies by year — the script tries common ids)
-    "https://services9.arcgis.com/Pu1FioFEH8VPGNUh/arcgis/rest/services/Parcels/FeatureServer/0",
+    # City of Austin's published TCAD parcels layer (renamed 2025).
+    # Sparse — usually only PROP_ID + polygon — so we treat it as a fallback.
+    "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/EXTERNAL_tcad_parcel/FeatureServer/0",
+]
+
+# Default Austin ZIP set used for bulk fetch via Prodigy (the rich data source).
+DEFAULT_AUSTIN_ZIPS = [
+    "78701", "78702", "78703", "78704", "78705", "78721", "78722",
+    "78723", "78724", "78741", "78745", "78746", "78751", "78752",
+    "78753", "78754", "78756", "78757", "78758", "78759",
 ]
 
 ROLL_DIR = DATA_DIR / "raw" / "tcad_roll"
@@ -135,9 +141,39 @@ def normalize(feature: dict) -> dict:
     }
 
 
+def fetch_by_zips(zips: list[str], per_zip: int = 200) -> list[dict]:
+    """Pull parcels from Travis CAD's Prodigy API ZIP-by-ZIP. This is the
+    primary parcel source — the historical ArcGIS bulk layer was retired and
+    even the renamed replacement (EXTERNAL_tcad_parcel) only exposes
+    PROP_ID + polygon, not owner/value/year-built. Prodigy returns the rich
+    schema directly."""
+    from . import tcad_search
+    seen: set = set()
+    out: list[dict] = []
+    for z in zips:
+        z = str(z).strip()
+        if not z:
+            continue
+        try:
+            hits = tcad_search.search(z, page_size=per_zip)
+        except Exception:
+            continue
+        for h in hits:
+            if str(h.get("zip") or "").strip() != z:
+                continue
+            pid = h.get("pid")
+            if pid in seen:
+                continue
+            seen.add(pid)
+            out.append(tcad_search.normalize(h))
+    return out
+
+
 def fetch() -> list[dict]:
-    feats = query_arcgis_parcels()
-    if feats:
-        return [normalize(f) for f in feats]
+    """Primary path: Prodigy-by-ZIP (rich schema).
+    Fallback: local CSV roll. ArcGIS is no longer a viable bulk source."""
+    parcels = fetch_by_zips(DEFAULT_AUSTIN_ZIPS)
+    if parcels:
+        return parcels
     rows = load_local_roll()
     return [{**r, "_raw": r} for r in rows] if rows else []

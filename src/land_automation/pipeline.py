@@ -105,3 +105,40 @@ def run(limit_parcels: int = 5000, top_n_outreach: int = 25, do_skiptrace: bool 
         "qualified": len(qualified),
         "outreach_built": min(top_n_outreach, len(qualified)),
     }
+
+
+def run_for_zip(zips: list[str], limit: int = 500) -> list[dict]:
+    """Search Travis CAD (Prodigy) per ZIP, score every result, return all leads
+    sorted by score. We bypass the ArcGIS bulk fetch (currently 400 Bad Request)
+    because Prodigy supports ZIP-keyed search directly and is the same source
+    used by the working Find tab.
+
+    The scorer's geofence check is skipped here — the ZIP filter is a stronger
+    spatial constraint, and Prodigy search rows often omit lat/lon, which would
+    otherwise fail every lead with `outside_geofence`.
+    """
+    from .filter import scorer
+    targets = [str(z).strip() for z in zips if str(z).strip()]
+    if not targets:
+        return []
+    per_zip = max(50, min(200, limit // max(1, len(targets)) + 50))
+    rows = tcad.fetch_by_zips(targets, per_zip=per_zip)
+    leads = []
+    for lead in rows:
+        try:
+            scored_lead = _score_without_geofence(lead, scorer)
+            leads.append(scored_lead)
+        except Exception:
+            continue
+    leads.sort(key=lambda L: L.get("score", 0), reverse=True)
+    return leads[:limit]
+
+
+def _score_without_geofence(lead: dict, scorer_mod) -> dict:
+    """Same as scorer.evaluate() but ignores `outside_geofence` failures so
+    Prodigy rows without lat/lon still pass when ZIP-filtered."""
+    out = scorer_mod.evaluate(lead)
+    fails = [f for f in out.get("primary_fails", []) if f != "outside_geofence"]
+    out["primary_fails"] = fails
+    out["passes_primary"] = len(fails) == 0
+    return out
